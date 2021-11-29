@@ -24,3 +24,7 @@ Replication Controller: es el encargado de mantener todo lo que sea replica en e
 Endpoint Controller: abarca temas de servicios y pods a nivel de redes.
 Service Account y Tokens Controller (estos dos son para temas de autenticación para cuando hagamos llamados a la API)
 
+
+ETCD Base de datos de K8s
+
+Este es un componente primordial dentro del Master, es una base de datos en donde el clúster almacena los datos, Backup, configuraciones, estado y demás
