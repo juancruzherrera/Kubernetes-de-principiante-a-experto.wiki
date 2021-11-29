@@ -9,8 +9,18 @@ En este caso con K8S con su API. Puedo pedir un contenedor de apache corriendo, 
 Dicha API acepta llamados en formato JSON (request)
 
 KUBE-SCHEDULER: el que se encarga de colocar las cosas donde deben ir.
+Entonces la tarea de este es decidir donde colocar los contenedores dependiendo los recursos de las maquinas.
 
-Apoyados en el grafico, enviamos un request a la API pidiendo la creación de algo, este se comunica con el Scheduler para que lo organice en el o los nodos qeu crea conveniente. Si no hay un nodo disponible con las especificaciones pedidas, el sch va a dejar el pedido de la API en pendiente, cuando aparezca un nodo con los recursos necesarios para correr ese contenedor, lo va a ubicar.
+Apoyados en el grafico, enviamos un request a la API pidiendo la creación de un contenedor (por ej.: Apache, especificando que puertos, con cierta imagen), este se comunica con el Scheduler para que lo organice en el o los nodos que crea conveniente, si tengo miles de nodos, el scheduler toma los 15 primeros y los escanea en busca de nodos con buenos recursos. Si no hay un nodo disponible con las especificaciones pedidas, el scheduler va a dejar el pedido (el contenedor) de la API en pendiente, cuando aparezca un nodo con los recursos necesarios para correr ese contenedor (pod), lo va a ubicar.
 
 ## Nodos: estos pueden ser maquinas Virtuales o físicas, maquinas donde podamos correr contenedores.
+
+KUBE-CONTROLLER: el controller tiene varias responsabilidades, estar pendiente de que los nodos no se caigan, y se se caen levantar uno nuevo
+
+Dentro de si tiene:
+
+Node Controller: es el que se encarga de levantar una maquina si se cae.
+Replication Controller: es el encargado de mantener todo lo que sea replica en el clúster
+Endpoint Controller: abarca temas de servicios y pods a nivel de redes.
+Service Account y Tokens Controller (estos dos son para temas de autenticación para cuando hagamos llamados a la API)
 
