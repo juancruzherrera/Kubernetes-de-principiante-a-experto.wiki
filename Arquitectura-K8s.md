@@ -13,7 +13,7 @@ Entonces la tarea de este es decidir donde colocar los contenedores dependiendo 
 
 Apoyados en el grafico, enviamos un request a la API pidiendo la creación de un contenedor (por ej.: Apache, especificando que puertos, con cierta imagen), este se comunica con el Scheduler para que lo organice en el o los nodos que crea conveniente, si tengo miles de nodos, el scheduler toma los 15 primeros y los escanea en busca de nodos con buenos recursos. Si no hay un nodo disponible con las especificaciones pedidas, el scheduler va a dejar el pedido (el contenedor) de la API en pendiente, cuando aparezca un nodo con los recursos necesarios para correr ese contenedor (pod), lo va a ubicar.
 
-## Nodos: estos pueden ser maquinas Virtuales o físicas, maquinas donde podamos correr contenedores. Dentro de cada nodo (VM o Física), existe un servicio llamado **KUBELET**, el cual es un servicio que corre en cada una de las maquinas. Este es el responsable de:
+## Nodos ##: estos pueden ser maquinas Virtuales o físicas, maquinas donde podamos correr contenedores. Dentro de cada nodo (VM o Física), existe un servicio llamado **KUBELET**, el cual es un servicio que corre en cada una de las maquinas. Este es el responsable de:
 1. Recibir información del Master
 2. Enviar información del Master
 
