@@ -2,7 +2,7 @@ k8s se divide en:
 
 # Primer Nivel 
 
-## Master: Donde esta el cerebro de k8s (centro de operaciones), la parte que procesa y da las ordenes, este se comunica y controla los Nodos
+Master: Donde esta el cerebro de k8s (centro de operaciones), la parte que procesa y da las ordenes, este se comunica y controla los Nodos
 Dentro de el encontramos la **API **(aplication programing interface), osea que puedo conectarme a un servicio por medio de una API.
 
 En este caso con K8S con su API. Puedo pedir un contenedor de apache corriendo, y que decida K8s en que nodo correrlo. Nos comunicamos mediante el comando **KUBECTL ** (es el equivalente a Docker).
