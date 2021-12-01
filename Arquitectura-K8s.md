@@ -23,6 +23,8 @@ Apoyados en el grafico, enviamos un request a la API pidiendo la creación de un
 
 **KUBE-PROXY**: Es el encargado de la red en K8S dentro de cada nodo, de hacer la comunicación interna entre contenedores.
 
+**CONTAINER-RUNTIME**: Significa el runtime que vamos a utilizar para manejar contenedores, cada nodo debe tenerlo instalado (Docker, Cri-o, RKT)
+
 **KUBE-CONTROLLER**: el controller tiene varias responsabilidades, estar pendiente de que los nodos no se caigan, y si se caen levantar uno nuevo
 
 Dentro de si tiene:
@@ -35,6 +37,15 @@ Dentro de si tiene:
 
 **ETCD** Base de datos de K8s
 
-Este es un componente primordial dentro del Master, es una base de datos en donde el clúster almacena los datos, Backup, configuraciones, estado y demás.
+Este es un componente primordial dentro del Master, es una base de datos en donde el clúster almacena los datos, Backups, configuraciones, estado y demás.
+
+
+_**En K8S no son contenedores, son PODS. Un pod básicamente es un contenedor, pero no lo es, porque en un pod pueden haber varios contenedores**_
+
+**Conclusión de la arquitectura de Kubernetes**
+
+
+
+
 
 
