@@ -1,6 +1,6 @@
 Utilizaremos Minikube, que nos permite simular o crear un clúster muy pequeño de manera local, con este mismo vamos a tener todas las bases para aprender a utilizar k8s. _Solo tendremos un nodo y un master_.
 
-Lo primero que haremos será instalar Minikube, mediante el siguiente enlace: https://v1-18.docs.kubernetes.io/docs/tasks/tools/install-minikube/
+Lo primero que haremos será instalar [Minikube](https://v1-18.docs.kubernetes.io/docs/tasks/tools/install-minikube/), mediante el siguiente enlace:
 
 Lo primero que vamos a ejecutar es el comando, el cual nos va a validar para que tengamos soporte de virtualización, si el output es vacío significa que podemos seguir adelante.
 
@@ -69,7 +69,7 @@ $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev
 
 Estos comandos son para que docker se inicie cada vez que la computadora encienda.
 
-Y por ultimo agregamos los usuarios al grupo de docker:
+Y por ultimo agregamos los usuarios al grupo de docker, de forma que no necesitemos estar en sudo para ejecutar docker:
 
 `sudo usermod -aG docker root`
 
