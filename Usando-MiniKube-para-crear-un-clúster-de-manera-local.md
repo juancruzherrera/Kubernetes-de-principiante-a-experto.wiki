@@ -39,39 +39,39 @@ Instalaremos usando el repositorio
 
 1. Actualizaremos e instalaremos desde el repositorio de Docker
 
-* sudo apt-get update
+`sudo apt-get update`
 
-* sudo apt-get install \
-*     ca-certificates \
-*     curl \
-*     gnupg \
-*     lsb-release
+`sudo apt-get install \`
+     `ca-certificates \`
+     `curl \`
+     `gnupg \`
+     `lsb-release`
 
 3. Añadimos la key GPG oficial de Docker
 
-* curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 
 4. Le indicaremos a Ubuntu que el respositorio quede estable:
 
-* echo \
-*   "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
-*   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+echo \
+"deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
 5. Instalamos Docker (-y es para que lo haga sin pedirnos aceptar):
 
-* sudo apt-get install docker-ce docker-ce-cli containerd.io -y
+sudo apt-get install docker-ce docker-ce-cli containerd.io -y
 
 **Acabamos de instalar Docker en Ubuntu 18.04 LTS**, ahora hacemos unas configuraciones adicionales:
 
-* sudo systemctl start docker
+sudo systemctl start docker
 
-* sudo systemctl enable docker
+sudo systemctl enable docker
 
 Estos comandos son para que docker se inicie cada vez que la computadora encienda.
 
 Y por ultimo agregamos los usuarios al grupo de docker:
 
-* sudo usermod -aG docker root
+sudo usermod -aG docker root
 
 Y asi con todos los usuarios que queramos.
 
