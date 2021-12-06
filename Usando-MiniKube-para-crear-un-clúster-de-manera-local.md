@@ -41,11 +41,11 @@ Instalaremos usando el repositorio
 
 `sudo apt-get update`
 
-`sudo apt-get install \`
-     `ca-certificates \`
-     `curl \`
-     `gnupg \`
-     `lsb-release`
+`sudo apt-get install \
+     ca-certificates \
+     curl \
+     gnupg \
+     lsb-release`
 
 3. Añadimos la key GPG oficial de Docker
 
