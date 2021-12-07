@@ -32,7 +32,7 @@ Para saber que funciona correctamente nos aparecerá el mensaje:
 "**Client Version: version.Info{Major:"1", Minor:"22", GitVersion:"v1.22.4", GitCommit:"b695d79d4f967c403a96986f1750a35eb75e75f1", GitTreeState:"clean", BuildDate:"2021-11-17T15:48:33Z", GoVersion:"go1.16.10", Compiler:"gc", Platform:"linux/amd64"}**
 **The connection to the server localhost:8080 was refused - did you specify the right host or port?**"
 
-## Instalamos [Docker](https://docs.docker.com/engine/install/ubuntu/) (Ubuntu 18.04 LTS) / 
+## Instalamos [Docker](https://docs.docker.com/engine/install/ubuntu/) (Ubuntu 18.04 LTS)
 
 1. Desinstalamos versiones anteriores con el sig. comando:
 
