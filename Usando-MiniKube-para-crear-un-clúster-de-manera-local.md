@@ -4,7 +4,10 @@ Lo primero que haremos será instalar [Minikube](https://v1-18.docs.kubernetes.i
 
 Lo primero que vamos a ejecutar es el comando, el cual nos va a validar para que tengamos soporte de virtualización, si el output es vacío significa que podemos seguir adelante.
 
-Para instalar MiniKube, antes que nada debemos instalar **Kubectl**, esta es la herramienta de comando con la que vamos a hablar con la API de k8s. Mediante el sig. enlace podremos descargarlo: https://v1-18.docs.kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-on-linux
+`grep -E --color 'vmx|svm' /proc/cpuinfo`
+
+Para instalar MiniKube, antes que nada debemos instalar **Kubectl**, esta es la herramienta de comando con la que vamos a hablar con la API de k8s. 
+Mediante el sig. [enlace](https://v1-18.docs.kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-on-linux) podremos descargarlo.
 
 1. Instalamos con el comando:
 
@@ -12,7 +15,7 @@ Para instalar MiniKube, antes que nada debemos instalar **Kubectl**, esta es la 
 
 Lo que va a hacer es descargar el binario de kubectl.
 
-2. Con este comando vamos a darle permisos de ejecucion al binario desgargado en el paso anterior. 
+2. Con este comando vamos a darle permisos de ejecución al binario descargado en el paso anterior. 
 
 `chmod +x ./kubectl`
 
@@ -24,12 +27,12 @@ Lo que va a hacer es descargar el binario de kubectl.
 
 `kubectl version`
 
-Para saber que funciona correctamente nos aparecera el mensaje: 
+Para saber que funciona correctamente nos aparecerá el mensaje: 
 
 "**Client Version: version.Info{Major:"1", Minor:"22", GitVersion:"v1.22.4", GitCommit:"b695d79d4f967c403a96986f1750a35eb75e75f1", GitTreeState:"clean", BuildDate:"2021-11-17T15:48:33Z", GoVersion:"go1.16.10", Compiler:"gc", Platform:"linux/amd64"}**
 **The connection to the server localhost:8080 was refused - did you specify the right host or port?**"
 
-## Instalamos Docker (Ubuntu 18.04 LTS) / https://docs.docker.com/engine/install/ubuntu/
+## Instalamos [Docker](https://docs.docker.com/engine/install/ubuntu/) (Ubuntu 18.04 LTS) / 
 
 1. Desinstalamos versiones anteriores con el sig. comando:
 
@@ -47,17 +50,17 @@ Para saber que funciona correctamente nos aparecera el mensaje:
      gnupg \
      lsb-release`
 
-3. Añadimos la key GPG oficial de Docker
+2. Añadimos la key GPG oficial de Docker
 
 `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg`
 
-4. Le indicaremos a Ubuntu que el respositorio quede estable:
+3. Le indicaremos a Ubuntu que el respositorio quede estable:
 
 `echo \
 "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
 $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
 
-5. Instalamos Docker (-y es para que lo haga sin pedirnos aceptar):
+Instalamos Docker Engine (-y es para que lo haga sin pedirnos aceptar):
 
 `sudo apt-get install docker-ce docker-ce-cli containerd.io -y`
 
