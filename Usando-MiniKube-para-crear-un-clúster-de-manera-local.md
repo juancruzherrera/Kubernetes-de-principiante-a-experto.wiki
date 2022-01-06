@@ -32,6 +32,29 @@ Para saber que funciona correctamente nos aparecerá el mensaje:
 "**Client Version: version.Info{Major:"1", Minor:"22", GitVersion:"v1.22.4", GitCommit:"b695d79d4f967c403a96986f1750a35eb75e75f1", GitTreeState:"clean", BuildDate:"2021-11-17T15:48:33Z", GoVersion:"go1.16.10", Compiler:"gc", Platform:"linux/amd64"}**
 **The connection to the server localhost:8080 was refused - did you specify the right host or port?**"
 
+**Instalando Minikube nos encontramos con el siguiente error**
+
+`Exiting due to GUEST_MISSING_CONNTRACK: Sorry, Kubernetes 1.20.2 requires conntrack to be installed in root's path`
+
+Esto se nos dio al utilizar minikube start --vm-driver=none (asignar none para que utilice Docker)
+
+Se reparo con el siguiente comando:
+
+`sudo apt-get install -y conntrack`
+
+Luego de iniciar minikube, para ver si funciona de forma correcta usamos el comando:
+
+`kubectl get nodes `
+
+NAME   STATUS   ROLES                  AGE   VERSION
+k8s    Ready    control-plane,master   16m   v1.22.3
+
+Si hicimos todo de forma correcta aparecerá eso. Sino tendremos que volver a revisar las instalaciones.
+
+**Para detener el cluster usamos**
+
+`minikube stop`
+
 ## Instalamos [Docker](https://docs.docker.com/engine/install/ubuntu/) (Ubuntu 18.04 LTS)
 
 1. Desinstalamos versiones anteriores con el sig. comando:
