@@ -58,8 +58,6 @@ Esto es el manifiesto de k8s, toda la declaración de como se creo el pod en la 
 `kubectl get pod podtest -o yaml`
 
 
-**Un pod tiene un contenedor detrás. Cada pod tiene su propio filesystem distinto. Estos también se la pasan muriendo y creándose sucesivamente.**
-
 ## Kubectl exec
 Con este comando podremos entrar a los contenedores. Y se compone de la siguiente forma
 
@@ -68,3 +66,7 @@ Con este comando podremos entrar a los contenedores. Y se compone de la siguient
 Ingresaremos al pod (podtest) y a su vez a la terminal que tiene disponible nginx alpine (sh)
 
 Donde -ti es Interactive y podtest es el nombre de nuestro pod.
+
+**Un pod tiene un contenedor detrás. Cada pod tiene su propio filesystem distinto. Estos también se la pasan muriendo y creándose sucesivamente.**
+
+
